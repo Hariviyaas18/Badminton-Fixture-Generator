@@ -112,57 +112,54 @@ export function FixtureDisplay({ fixtures, players, courts, onReset }: FixtureDi
         </div>
       </CardHeader>
 
-      <CardContent className="flex-1 flex flex-col gap-6 sm:gap-8 overflow-y-auto p-4 sm:p-6 lg:p-8">
+      <CardContent className="flex-1 flex flex-col gap-4 sm:gap-6 overflow-y-auto p-4 sm:p-6 lg:p-8">
         {/* Rounds */}
-        <div className="space-y-3 sm:space-y-4">
+        <div className="space-y-6 sm:space-y-8">
           {rounds.map((roundFixtures, roundIndex) => (
-            <div key={roundIndex} className="border-2 border-primary overflow-hidden bg-card paper-shadow">
+            <div key={roundIndex} className="space-y-4">
               <button
                 onClick={() => toggleRound(roundIndex)}
-                className="w-full px-4 sm:px-6 py-4 sm:py-5 bg-secondary border-b border-muted-foreground hover:bg-secondary/80 transition-all flex items-center justify-between group touch-manipulation"
+                className="w-full flex items-center justify-between group touch-manipulation pb-2 border-b border-muted-foreground"
               >
-                <h3 className="font-bold text-base sm:text-lg tracking-tight text-primary group-hover:text-accent">
+                <h3 className="font-bold text-lg sm:text-xl tracking-tight text-primary group-hover:text-accent">
                   Round {roundIndex + 1}
                 </h3>
-                <span className="text-xs sm:text-sm text-muted-foreground">
+                <span className="text-sm text-muted-foreground">
                   {roundFixtures.length} {roundFixtures.length === 1 ? "match" : "matches"}{" "}
-                  <span className="text-lg sm:text-xl font-bold text-accent ml-2">{expandedRounds.has(roundIndex) ? "−" : "+"}</span>
+                  <span className="text-xl font-bold text-accent ml-2">{expandedRounds.has(roundIndex) ? "−" : "+"}</span>
                 </span>
               </button>
 
               {expandedRounds.has(roundIndex) && (
-                <div className="p-4 sm:p-6 space-y-3 sm:space-y-4 bg-background">
+                <div className="space-y-4 pl-2 sm:pl-4">
                   {roundFixtures.map((fixture, matchIndex) => (
-                    <div key={matchIndex} className="p-4 sm:p-5 bg-card border-2 border-muted-foreground relative paper-shadow paper-texture">
-                      <div className="absolute top-0 left-0 bg-accent text-background px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-semibold">
+                    <div key={matchIndex} className="space-y-2">
+                      <div className="text-xs font-medium text-muted-foreground">
                         Court {fixture.court}
                       </div>
-                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-6 mt-6 sm:mt-8">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
                         {/* Team A */}
-                        <div className="flex-1 border-2 border-primary p-3 sm:p-4 bg-background paper-shadow">
-                          <div className="text-sm sm:text-base font-semibold text-primary leading-relaxed text-center sm:text-left">
-                            {fixture.teamA.join(" & ")}
-                          </div>
+                        <div className="flex-1 text-sm sm:text-base font-semibold text-primary">
+                          {fixture.teamA.join(" & ")}
                         </div>
 
                         {/* VS */}
-                        <div className="px-4 sm:px-5 py-2 bg-accent text-background text-xs sm:text-sm font-semibold whitespace-nowrap border-2 border-primary paper-shadow text-center">
+                        <div className="text-xs sm:text-sm text-muted-foreground font-medium">
                           vs
                         </div>
 
                         {/* Team B */}
-                        <div className="flex-1 border-2 border-primary p-3 sm:p-4 bg-background text-center sm:text-right paper-shadow">
-                          <div className="text-sm sm:text-base font-semibold text-primary leading-relaxed">
-                            {fixture.teamB.join(" & ")}
-                          </div>
+                        <div className="flex-1 text-sm sm:text-base font-semibold text-primary text-left sm:text-right">
+                          {fixture.teamB.join(" & ")}
                         </div>
                       </div>
                       {fixture.restingPlayer && (
-                        <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-muted-foreground">
-                          <div className="text-xs text-muted-foreground leading-relaxed text-center sm:text-left">
-                            Resting: <span className="font-semibold text-accent">{fixture.restingPlayer}</span>
-                          </div>
+                        <div className="text-xs text-muted-foreground pt-1">
+                          Resting: <span className="font-semibold text-accent">{fixture.restingPlayer}</span>
                         </div>
+                      )}
+                      {matchIndex < roundFixtures.length - 1 && (
+                        <div className="border-t border-muted-foreground pt-4 mt-4"></div>
                       )}
                     </div>
                   ))}

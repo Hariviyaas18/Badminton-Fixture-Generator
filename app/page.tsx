@@ -9,6 +9,7 @@ export default function Home() {
   const [fixtures, setFixtures] = useState<Fixture[] | null>(null)
   const [players, setPlayers] = useState<string[]>([])
   const [courts, setCourts] = useState<number>(1)
+  const [resetKey, setResetKey] = useState<number>(0)
 
   const handleGenerateFixtures = (playerNames: string[], courtCount: number) => {
     try {
@@ -19,6 +20,12 @@ export default function Home() {
     } catch (error) {
       alert(error instanceof Error ? error.message : "Error generating fixtures")
     }
+  }
+
+  const handleReset = () => {
+    setFixtures(null)
+    setPlayers([])
+    setResetKey((prev) => prev + 1) // Force PlayerSetup to reset by changing key
   }
 
   return (
@@ -56,7 +63,7 @@ export default function Home() {
         <div className="flex flex-col lg:grid lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
           {/* Setup Section */}
           <div className="lg:col-span-1 order-1 lg:order-1">
-            <PlayerSetup onGenerateFixtures={handleGenerateFixtures} />
+            <PlayerSetup key={resetKey} onGenerateFixtures={handleGenerateFixtures} />
           </div>
 
           {/* Results Section */}
@@ -66,10 +73,7 @@ export default function Home() {
                 fixtures={fixtures}
                 players={players}
                 courts={courts}
-                onReset={() => {
-                  setFixtures(null)
-                  setPlayers([])
-                }}
+                onReset={handleReset}
               />
             ) : (
               <div className="bg-card border-2 border-primary p-16 text-center relative paper-shadow paper-texture">

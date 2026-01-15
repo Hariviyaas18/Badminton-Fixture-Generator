@@ -10,9 +10,9 @@ interface PlayerSetupProps {
 }
 
 export function PlayerSetup({ onGenerateFixtures }: PlayerSetupProps) {
-  const [playerCount, setPlayerCount] = useState<number>(8)
-  const [courtCount, setCourtCount] = useState<number>(2)
-  const [playerNames, setPlayerNames] = useState<string[]>(Array.from({ length: 8 }, (_, i) => `Player ${i + 1}`))
+  const [playerCount, setPlayerCount] = useState<number>(4)
+  const [courtCount, setCourtCount] = useState<number>(1)
+  const [playerNames, setPlayerNames] = useState<string[]>(Array.from({ length: 4 }, () => ""))
   const [step, setStep] = useState<"count" | "names">("count")
 
   const handlePlayerCountChange = (count: number) => {
@@ -70,7 +70,7 @@ export function PlayerSetup({ onGenerateFixtures }: PlayerSetupProps) {
       setCourtCount(2)
       return
     }
-    setPlayerNames(Array.from({ length: playerCount }, (_, i) => playerNames[i] || `Player ${i + 1}`))
+    setPlayerNames(Array.from({ length: playerCount }, (_, i) => playerNames[i] || ""))
     setStep("names")
   }
 
@@ -209,13 +209,17 @@ export function PlayerSetup({ onGenerateFixtures }: PlayerSetupProps) {
               </label>
               <div className="space-y-3 max-h-96 overflow-y-auto pr-2">
                 {playerNames.map((name, index) => (
-                  <Input
-                    key={index}
-                    value={name}
-                    onChange={(e) => handleNameChange(index, e.target.value)}
-                    placeholder={`Player ${index + 1}`}
-                    className="text-sm border-2 border-muted-foreground bg-background text-foreground focus:border-primary focus:ring-1 focus:ring-primary paper-shadow"
-                  />
+                  <div key={index} className="space-y-1.5">
+                    <label className="block text-xs font-medium text-muted-foreground">
+                      Player {index + 1}
+                    </label>
+                    <Input
+                      value={name}
+                      onChange={(e) => handleNameChange(index, e.target.value)}
+                      placeholder="Enter name"
+                      className="text-sm border-2 border-muted-foreground bg-background text-foreground focus:border-primary focus:ring-1 focus:ring-primary paper-shadow"
+                    />
+                  </div>
                 ))}
               </div>
             </div>
