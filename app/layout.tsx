@@ -67,7 +67,7 @@ export default function RootLayout({
       <body className={`font-mono antialiased`}>
         {children}
         <SWRegister />
-        <Analytics />
+        {typeof window !== "undefined" && <Analytics />}
       </body>
     </html>
   )

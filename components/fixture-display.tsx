@@ -62,20 +62,45 @@ export function FixtureDisplay({ fixtures, players, courts, onReset }: FixtureDi
   const handleCopy = async () => {
     try {
       const text = formatFixturesAsText()
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      
+      // Try modern Clipboard API first
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text)
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2000)
+        return
+      }
+      
+      // Fallback for Safari and older browsers
+      const textArea = document.createElement("textarea")
+      textArea.value = text
+      textArea.style.position = "fixed"
+      textArea.style.left = "-999999px"
+      textArea.style.top = "-999999px"
+      document.body.appendChild(textArea)
+      textArea.focus()
+      textArea.select()
+      
+      try {
+        const successful = document.execCommand("copy")
+        if (successful) {
+          setCopied(true)
+          setTimeout(() => setCopied(false), 2000)
+        } else {
+          throw new Error("Copy command failed")
+        }
+      } catch (err) {
+        console.warn("Copy failed:", err)
+        // Show alert as last resort
+        alert("Copy failed. Please select and copy manually:\n\n" + text.substring(0, 100) + "...")
+      } finally {
+        document.body.removeChild(textArea)
+      }
     } catch (err) {
       console.error("Failed to copy:", err)
-      // Fallback for older browsers
-      const textArea = document.createElement("textarea")
-      textArea.value = formatFixturesAsText()
-      document.body.appendChild(textArea)
-      textArea.select()
-      document.execCommand("copy")
-      document.body.removeChild(textArea)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      // Last resort: show text in alert
+      const text = formatFixturesAsText()
+      alert("Please copy manually:\n\n" + text.substring(0, 500) + (text.length > 500 ? "..." : ""))
     }
   }
 
